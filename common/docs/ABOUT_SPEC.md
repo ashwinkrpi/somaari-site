@@ -112,8 +112,8 @@ To pick up later changes: `uv lock --upgrade-package somaari-common && uv sync`,
 ### (b) Non-Python apps
 
 1. Vendor the shared JSON from `main`:
-   - Linux/macOS: `../somaari-common/scripts/sync-about.sh vendor/somaari-about`
-   - Windows: `../somaari-common/scripts/sync-about.ps1 vendor/somaari-about`
+   - Linux/macOS: `../somaari-site/common/scripts/sync-about.sh vendor/somaari-about`
+   - Windows: `../somaari-site/common/scripts/sync-about.ps1 vendor/somaari-about`
 2. Commit `vendor/somaari-about/developer.json` and `debug-fields.json`.
 3. Write a small native collector that outputs **exactly** the keys in `vendor/somaari-about/debug-fields.json`, with the fallbacks and redaction from section 4, and the text format from section 3.
 
@@ -132,5 +132,5 @@ somaari-common is unversioned, so `main` is always the current contract.
 Every somaari app's `CLAUDE.md` contains this line:
 
 ```
-About section: follow somaari-common/docs/ABOUT_SPEC.md.
+About section: follow somaari-site/common/docs/ABOUT_SPEC.md.
 ```

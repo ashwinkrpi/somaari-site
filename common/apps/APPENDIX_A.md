@@ -1,6 +1,6 @@
 # Appendix A — Landing cards and docs.config.json (snapshot 2026-11-09)
 
-Copied verbatim from `somaari-docs/docs/runner-plan.md` (Appendix A) so tests in this repo can check `apps/apps.json` against it. Do not edit by hand.
+Copied verbatim from Appendix A of the docs-site runner plan (`runner-plan.md`, a local file of the former somaari-docs repo, now archived) so tests in this repo can check `apps/apps.json` against it. Do not edit by hand.
 
 From somaari-site `index.html` lines 153–289 and `docs.config.json`.
 

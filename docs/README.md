@@ -7,11 +7,11 @@
 </p>
 
 <p align="center">
-  <a href="https://docs.somaari.in/">Docs</a> | <a href="https://somaari.in/">Website</a> | <a href="https://github.com/ashwinkrpi/somaari-docs/issues">Issues</a>
+  <a href="https://docs.somaari.in/">Docs</a> | <a href="https://somaari.in/">Website</a> | <a href="https://github.com/ashwinkrpi/somaari-site/issues">Issues</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ashwinkrpi/somaari-docs/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/ashwinkrpi/somaari-docs?style=for-the-badge"></a>
+  <a href="https://github.com/ashwinkrpi/somaari-site/commits/main/docs"><img alt="Last commit" src="https://img.shields.io/github/last-commit/ashwinkrpi/somaari-site?path=docs&style=for-the-badge"></a>
 </p>
 
 <p align="center">
@@ -48,9 +48,9 @@ Heading ids are GitHub's, so links written for GitHub, such as `#-installation`,
 
 ## How the site stays up to date
 
-docs.somaari.in rebuilds itself; nothing in the app repositories triggers it. Every hour, at minute 23, the `Refresh` GitHub Actions workflow (`.github/workflows/docs-refresh.yml` at the repo root) runs `scripts/refresh.sh`, which:
+This is the `docs/` folder of the somaari-site repo (the separate somaari-docs repo until 2026-11-27). A push to `main` that changes `docs/` or `common/` deploys it at once (`.github/workflows/docs-deploy.yml`). Guide changes in the app repositories are picked up by an hourly refresh instead; nothing in those repositories triggers it. Every hour, at minute 23, the `Refresh` GitHub Actions workflow (`.github/workflows/docs-refresh.yml` at the repo root) runs `scripts/refresh.sh`, which:
 
-1. Asks GitHub (`gh api`) for the latest commit touching each manifest guide's folder (its Markdown and images, at the guide's `ref`), Changes to `common/theme/` or `common/apps/` in this repo deploy on push instead (`docs-deploy.yml`).
+1. Asks GitHub (`gh api`) for the latest commit touching each manifest guide's folder (its Markdown and images, at the guide's `ref`).
 2. Compares them with `.state/last-shas.json` (`scripts/refresh-state.mjs`). If nothing changed, it stops. `gh workflow run Refresh -f force=true` (or `FORCE=1 bash scripts/refresh.sh` on the Pi) deploys anyway. On Actions the file is kept in the Actions cache between runs; if the cache is evicted, the next run deploys once.
 3. Runs `scripts/deploy.sh`: `npm ci`, build, check, upload a preview version, smoke-test the preview, deploy, smoke-test https://docs.somaari.in/, and roll back if that fails.
 4. Saves the new SHAs only after a successful deploy, so a failed run is retried the next hour.

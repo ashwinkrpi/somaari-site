@@ -80,7 +80,7 @@ and follows the date in India (Asia/Kolkata); no seasonal themes are scheduled a
 
 The themes, schedule and fonts live in `../common/` (`theme/`, standard: `docs/THEME_SPEC.md`), shared
 with the other somaari apps. Add, change or remove a theme there only (`THEMES` and `SCHEDULE` in
-`theme/theme.js`, the tokens in `theme/themes.css`); a push to its `main` rebuilds this site.
+`theme/theme.js`, the tokens in `theme/themes.css`); a push to `main` that changes it rebuilds this site.
 `style.css` derives this site's tokens from the standard ones once for every theme, so a new theme
 needs no change here; its per-theme blocks (and the liquid-glass decorations) are optional fine-tuning.
 A theme with no somaari-plan screenshot in `apps.json` shows the default theme's (the build warns).
@@ -91,8 +91,8 @@ Theme styles only change colours, fonts, spacing and decoration; the page text i
 Nothing is copied between repos; each step is in the repo that owns it.
 
 1. **Manifest:** add the app to [`common/apps/apps.json`](../common/apps/apps.json)
-   (title, status, `public`, description, tags, AI chip and its source). A push to `apps/` on `main`
-   runs its tests and rebuilds this site, which writes the card into `index.html` from it: `live`
+   (title, status, `public`, description, tags, AI chip and its source). A push to `main` that
+   changes it rebuilds this site (and docs.somaari.in), which writes the card into `index.html` from it: `live`
    apps under **Apps**, `dev` and `soon` under **In development**, in manifest order. "Details"
    appears with `"detail_page": true`, "Guide" with `"guide"`, "GitHub" with `"public": true`. Don't hand-edit the
    cards: `index.html` holds only the `<!-- APPS:live -->` and `<!-- APPS:dev -->` markers.
@@ -135,11 +135,11 @@ somaari-terminal's detail page, when it is written, needs a "How AI is used" sec
 ## App guides
 
 The app guides are on [docs.somaari.in](https://docs.somaari.in/), built by the
-[somaari-docs](https://github.com/ashwinkrpi/somaari-docs) repo from each app repo's `docs/GUIDE.md`.
+[`docs/`](../docs/) folder of this repo from each app repo's `docs/GUIDE.md`.
 This site has no guide pages: `_redirects` sends the old `/apps/<repo>/docs/...` URLs (anchors and
 images included) to `https://docs.somaari.in/<repo>/...`. On a detail page, link "Documentation" to
 `https://docs.somaari.in/<repo>/` (one link only; don't add a separate installation-guide link).
-To publish a new app's guide, follow the somaari-docs README.
+To publish a new app's guide, follow [docs/README.md](../docs/README.md).
 
 ## Screenshots and demo loops from the app repo
 

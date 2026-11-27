@@ -40,7 +40,7 @@
   <!-- Source -->
   <rect class="src" x="20" y="252" width="210" height="96" rx="10"/>
   <text class="t" x="125" y="284" text-anchor="middle">somaari-common</text>
-  <text class="s" x="125" y="306" text-anchor="middle">main branch, not versioned</text>
+  <text class="s" x="125" y="306" text-anchor="middle">somaari-site/common · not versioned</text>
   <text class="c" x="125" y="328" text-anchor="middle">about/ · theme/ · python/</text>
 
   <!-- Trunk -->
@@ -51,17 +51,17 @@
   <!-- Row 1: automatic theme rebuild -->
   <path class="auto" d="M260,90 H298" marker-end="url(#aa)"/>
   <rect class="auto-box" x="300" y="62" width="270" height="56" rx="8"/>
-  <text class="t" x="435" y="86" text-anchor="middle">site-theme.yml</text>
-  <text class="s" x="435" y="106" text-anchor="middle">push to theme/** → tests → deploy hook</text>
+  <text class="t" x="435" y="86" text-anchor="middle">push to main</text>
+  <text class="s" x="435" y="106" text-anchor="middle">common/** → Pages build + docs-deploy.yml</text>
   <path class="auto" d="M570,90 H658" marker-end="url(#aa)"/>
   <rect class="auto-box" x="660" y="62" width="280" height="56" rx="8"/>
-  <text class="t" x="800" y="86" text-anchor="middle">somaari.in (somaari-site)</text>
-  <text class="s" x="800" y="106" text-anchor="middle">every build downloads theme/ from main</text>
+  <text class="t" x="800" y="86" text-anchor="middle">somaari.in + docs.somaari.in</text>
+  <text class="s" x="800" y="106" text-anchor="middle">every build reads ../common/ in the repo</text>
 
   <!-- App docs pushes also rebuild the site -->
   <rect class="box" x="300" y="140" width="270" height="56" rx="8"/>
   <text class="t" x="435" y="164" text-anchor="middle">site-docs.yml in plan, disk, trip</text>
-  <text class="s" x="435" y="184" text-anchor="middle">push to docs/** → same deploy hook</text>
+  <text class="s" x="435" y="184" text-anchor="middle">push to docs/** → somaari.in deploy hook</text>
   <path class="docs" d="M570,168 H620 V106 H658" marker-end="url(#aa)"/>
 
   <!-- Row 2: pip git dependency -->

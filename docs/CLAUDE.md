@@ -1,6 +1,6 @@
-# somaari-docs
+# docs/ (docs.somaari.in)
 
-docs.somaari.in: Starlight (Astro) site that imports each public app's `docs/GUIDE.md` at build time. Served from Cloudflare Workers static assets, deployed with wrangler from the Pi. Full spec: `docs-subdomain-plan.md`.
+docs.somaari.in: Starlight (Astro) site that imports each public app's `docs/GUIDE.md` at build time. It is the `docs/` folder of the somaari-site repo (the separate somaari-docs repo until 2026-11-27; the Worker is still called `somaari-docs`). Served from Cloudflare Workers static assets, deployed by GitHub Actions (`.github/workflows/docs-deploy.yml` on push, `docs-refresh.yml` hourly). Full spec: `docs-subdomain-plan.md`.
 
 ## Saving tokens
 - Don't read the whole plan. Read "Rules", "Decisions" and your stage only: `grep -n '^##\|^###' docs-subdomain-plan.md`, then Read that line range. Read "Current state" only when the stage touches somaari-site.
@@ -13,7 +13,7 @@ docs.somaari.in: Starlight (Astro) site that imports each public app's `docs/GUI
 
 ## Rules
 - Automation first. Work through the stages without stopping. After each stage, run its checks, commit, deploy if it has a deploy, tick "Progress", and carry on. Stop only for an item the plan still marks **OWNER**, or for a check you can't make pass in 2 tries.
-- somaari-docs: commit to `main` and push. Other repos: branch `docs-site/stage-N`, open a PR, and merge it yourself (`gh pr merge --squash --delete-branch`) once that repo's checks pass. Never use force-push or `--admin`.
+- This repo (somaari-site): commit to `main` and push; a push touching `docs/` or `common/` deploys. Other repos: branch `docs-site/stage-N`, open a PR, and merge it yourself (`gh pr merge --squash --delete-branch`) once that repo's checks pass. Never use force-push or `--admin`.
 - Never write a token, deploy-hook URL or other secret into a file. Never read `.env` or the wrangler config.
 - Strict CSP: no `'unsafe-inline'` scripts, no external requests, self-hosted fonts, and never any "self-host" wording.
 - Never hand-edit the theme files. They come from `../common/theme/` in this repo.
