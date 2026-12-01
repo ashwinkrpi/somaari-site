@@ -5,4 +5,10 @@ window.addEventListener("DOMContentLoaded", function () {
   var ui = new PagefindUI({ element: "#search", showSubResults: true, showImages: false, resetStyles: false });
   var q = new URLSearchParams(location.search).get("q");
   if (q) ui.triggerSearch(q);
+  else {
+    requestAnimationFrame(function () {
+      var input = document.querySelector("#search input");
+      if (input) input.focus();
+    });
+  }
 });

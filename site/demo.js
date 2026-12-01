@@ -14,9 +14,23 @@
   const title = document.getElementById("demo-dialog-title");
   const toggle = document.getElementById("demo-toggle");
   const walkthrough = document.getElementById("demo-walkthrough");
+  const progress = document.getElementById("demo-progress");
+  const time = document.getElementById("demo-time");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   let opener = null, dir = "";
 
+  const fmt = (sec) => {
+    if (!Number.isFinite(sec) || sec < 0) return "0:00";
+    const s = Math.floor(sec);
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  };
+  const showProgress = () => {
+    if (!progress) return;
+    const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 0;
+    progress.max = dur || 1;
+    progress.value = dur ? Math.min(video.currentTime, dur) : 0;
+    if (time) time.textContent = dur ? `${fmt(video.currentTime)} / ${fmt(dur)}` : "";
+  };
   const showState = () => { toggle.textContent = video.paused ? "Play" : "Pause"; };
   // Sources are added only when the loop is about to play, so nothing downloads before that.
   const play = () => {
@@ -53,6 +67,8 @@
     video.querySelectorAll("source").forEach((s) => s.remove());
     video.removeAttribute("poster");
     video.load(); // drops the loaded video
+    if (progress) { progress.value = 0; progress.max = 1; }
+    if (time) time.textContent = "";
     showState();
     if (opener) opener.focus();
     opener = null;
@@ -62,6 +78,9 @@
   dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
   document.getElementById("demo-close").addEventListener("click", () => dialog.close());
   toggle.addEventListener("click", () => { if (video.paused) play(); else video.pause(); });
+  video.addEventListener("click", () => { if (video.paused) play(); else video.pause(); });
+  video.addEventListener("loadedmetadata", showProgress);
+  video.addEventListener("timeupdate", showProgress);
   video.addEventListener("play", showState);
   video.addEventListener("pause", showState);
   reduce.addEventListener("change", () => { if (reduce.matches) video.pause(); });

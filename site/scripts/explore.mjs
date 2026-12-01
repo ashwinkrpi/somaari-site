@@ -79,8 +79,8 @@ export async function blogCards(network) {
 // Each returns the tile's live lines ({ text, url? }[]), or throws when the source can't be used.
 const LIVE = {
   async docs(_site, network) {
-    const n = network.apps?.length;
-    if (!n) throw new Error("no apps in network.json");
+    const n = network.apps?.filter((a) => a.guide).length;
+    if (!n) throw new Error("no guides in network.json");
     return [{ text: `Guides for ${plural(n, "app", "apps")}` }];
   },
   async book(site) {

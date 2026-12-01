@@ -34,12 +34,10 @@
   });
   document.addEventListener("keydown", function (e) {
     if (!isOpen()) return;
-    if (e.key === "Escape") { e.preventDefault(); close(true); return; }
-    if (e.key !== "Tab") return;
-    var items = focusable().concat([button]);
-    var first = items[0], last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    if (e.key === "Escape") { e.preventDefault(); close(true); }
+  });
+  document.addEventListener("focusin", function (e) {
+    if (isOpen() && !drawer.contains(e.target) && !button.contains(e.target)) close(false);
   });
   // Growing to a desktop width closes the drawer.
   var onChange = function () { if (wide.matches && isOpen()) close(false); };

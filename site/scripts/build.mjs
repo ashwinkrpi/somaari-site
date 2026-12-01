@@ -314,12 +314,15 @@ function card(app) {
     app.public && `<a class="btn btn--secondary btn--small" href="https://github.com/${escapeHtml(owner)}/${repo}">GitHub<span class="visually-hidden"> (${repo})</span></a>`,
     !app.public && `<a class="btn btn--secondary btn--small" href="${escapeHtml(FOLLOW_URL)}">Follow progress<span class="visually-hidden"> on ${t} (blog)</span></a>`,
   ].filter(Boolean);
-  const actions = [primary, secondary.length && `<div class="card-secondary">\n${secondary.map((a) => `              ${a}`).join("\n")}\n            </div>`].filter(Boolean);
+  const secClass = `card-secondary${!primary && secondary.length === 1 ? " card-secondary--single" : ""}`;
+  const actions = [primary, secondary.length && `<div class="${secClass}">\n${secondary.map((a) => `              ${a}`).join("\n")}\n            </div>`].filter(Boolean);
   const platforms = (app.platforms ?? []).filter((p) => PLATFORMS[p]);
   const rel = RELEASES[app.repo];
-  const meta = platforms.length || rel ? `
-          <p class="card-meta">${platforms.map((p) => `<span class="badge badge--platform">${PLATFORMS[p]}</span>`).join(" ")}${rel ? `${platforms.length ? " " : ""}<span class="card-release">${escapeHtml(rel.tag)} &middot; <time datetime="${rel.date}">${rel.date}</time></span>` : ""}</p>` : "";
-  const title = app.detail_page ?`<a href="/apps/${repo}/">${t}<span aria-hidden="true"> &rarr;</span></a>` : t;
+  const platformText = platforms.length ? `<span class="card-platforms">${platforms.map((p) => PLATFORMS[p]).join(" &middot; ")}</span>` : "";
+  const releaseText = rel ? `<span class="card-release">${escapeHtml(rel.tag)} &middot; <time datetime="${rel.date}">${rel.date}</time></span>` : "";
+  const meta = platformText || releaseText ? `
+          <p class="card-meta">${[platformText, releaseText].filter(Boolean).join(" &middot; ")}</p>` : "";
+  const title = app.detail_page ? `<a href="/apps/${repo}/">${t}</a>` : t;
   return `
         <!-- CARD START: ${repo} -->
         <li class="card${app.status === "live" ? "" : " card--dev"}">${hasDemo ? `
@@ -389,16 +392,19 @@ function gitDate(path) {
 const CURRENT_SITE = "apps";
 
 // Replaces the SHARED HEADER block of every page in dist/ (404.html has its own) with header(), built from
-// network.json with this site marked current.
+// network.json. Apps and app detail pages mark Apps as current; standalone pages leave nav unmarked.
 function headers() {
   const nav = createHash("sha256").update(readFileSync("nav.js")).digest("hex").slice(0, 10);
-  const block = header(JSON.parse(readFileSync("network.json", "utf8")), CURRENT_SITE).replace("NAVV", nav);
+  const network = JSON.parse(readFileSync("network.json", "utf8"));
   const pages = readdirSync(OUT, { recursive: true }).filter((f) => f.endsWith(".html") && !f.startsWith("theme"));
   let n = 0;
   for (const page of pages) {
     const html = readFileSync(join(OUT, page), "utf8");
     const re = /<!-- SHARED HEADER[\s\S]*?<!-- \/SHARED HEADER -->/;
     if (!re.test(html)) continue;
+    const norm = page.split("\\").join("/");
+    const current = norm === "index.html" || norm.startsWith("apps/") ? CURRENT_SITE : "";
+    const block = header(network, current).replace("NAVV", nav);
     writeFileSync(join(OUT, page), html.replace(re, () => block));
     n++;
   }
@@ -437,6 +443,16 @@ async function exploreRow() {
   if (!marker.test(html)) throw new Error("index.html has no <!-- EXPLORE --> ... <!-- /EXPLORE --> markers");
   const row = await explore(JSON.parse(readFileSync("network.json", "utf8")), CURRENT_SITE, html);
   writeFileSync(path, html.replace(marker, (_, start, end) => `${start}${row.html}${end}`));
+
+  const notFound = join(OUT, "404.html");
+  if (existsSync(notFound)) {
+    const nfHtml = readFileSync(notFound, "utf8");
+    const nfMarker = /(<!-- 404:SITES -->)[\s\S]*?(<!-- \/404:SITES -->)/;
+    if (nfMarker.test(nfHtml)) {
+      const nfRow = await explore(JSON.parse(readFileSync("network.json", "utf8")), "", "");
+      writeFileSync(notFound, nfHtml.replace(nfMarker, (_, start, end) => `${start}${nfRow.html}${end}`));
+    }
+  }
   return row;
 }
 

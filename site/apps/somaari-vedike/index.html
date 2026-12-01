@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Festival Stage Coordinator (somaari-vedike) · Somaari</title>
-  <meta name="description" content="Festival Stage Coordinator (somaari-vedike): see what is using space on your drives, largest items first. Read-only and fully offline, for Linux (Raspberry Pi OS, Debian, Ubuntu and more) and Windows 10/11.">
+  <meta name="description" content="Festival Stage Coordinator (somaari-vedike): run an apartment or community festival stage from a phone, with live countdowns, a lobby TV board and Telegram announcements. Runs on a Raspberry Pi or local computer.">
   <link rel="canonical" href="https://somaari.in/apps/somaari-vedike/">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#FBC96B" media="(prefers-color-scheme: light)">
@@ -14,14 +14,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Somaari">
   <meta property="og:title" content="Festival Stage Coordinator (somaari-vedike) · Somaari">
-  <meta property="og:description" content="Festival Stage Coordinator (somaari-vedike): see what is using space on your drives, largest items first. Read-only and fully offline, for Linux (Raspberry Pi OS, Debian, Ubuntu and more) and Windows 10/11.">
+  <meta property="og:description" content="Festival Stage Coordinator (somaari-vedike): run an apartment or community festival stage from a phone, with live countdowns, a lobby TV board and Telegram announcements. Runs on a Raspberry Pi or local computer.">
   <meta property="og:url" content="https://somaari.in/apps/somaari-vedike/">
   <meta property="og:locale" content="en_IN">
 
   <!-- Twitter card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Festival Stage Coordinator (somaari-vedike) · Somaari">
-  <meta name="twitter:description" content="Festival Stage Coordinator (somaari-vedike): see what is using space on your drives, largest items first. Read-only and fully offline, for Linux (Raspberry Pi OS, Debian, Ubuntu and more) and Windows 10/11.">
+  <meta name="twitter:description" content="Festival Stage Coordinator (somaari-vedike): run an apartment or community festival stage from a phone, with live countdowns, a lobby TV board and Telegram announcements. Runs on a Raspberry Pi or local computer.">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <!-- Picks the theme before first paint (blocking on purpose). theme.js and themes.css (fonts and
@@ -29,7 +29,7 @@
   <script src="/theme/theme.js"></script>
   <link rel="stylesheet" href="/theme/themes.css">
   <link rel="stylesheet" href="/shared.css?v=ef0ed6edbb">
-  <link rel="stylesheet" href="/style.css?v=9f885b5ed4">
+  <link rel="stylesheet" href="/style.css?v=fffef89609">
   <!-- Shows the current theme's screenshot (per-theme screenshots, see scripts/build.mjs). -->
   <script src="/shots.js?v=cd1be96ff4" defer></script>
 </head>
@@ -149,6 +149,7 @@
             <li>Schedule import from WhatsApp or a spreadsheet</li>
             <li>Card Studio, first theme</li>
           </ul>
+          <p class="price-cta"><a class="btn btn--secondary" href="#platforms-heading">Included free &mdash; see setup</a></p>
         </div>
         <div class="card price-card">
           <h3>Event pass</h3>
@@ -161,10 +162,13 @@
             <li>ZIP export of all event photos</li>
           </ul>
           <!-- TODO (Stage 5, C6/C7): link to the Razorpay Payment Link for the pass. -->
-          <p class="price-cta"><a class="btn btn--secondary" href="mailto:hello@somaari.in?subject=Somaari%20Vedike%20event%20pass">Get the pass</a></p>
+          <p class="price-cta"><a class="btn btn--secondary" href="mailto:hello@somaari.in?subject=Somaari%20Vedike%20event%20pass">Email for event pass</a></p>
         </div>
         <div class="card price-card">
-          <h3>Yearly</h3>
+          <div class="price-head">
+            <h3>Yearly</h3>
+            <span class="badge badge--live">Best value</span>
+          </div>
           <p class="price">₹1,999 <span class="price-term">a year</span></p>
           <ul class="detail-list">
             <li>Everything in the event pass, all year</li>
@@ -172,10 +176,10 @@
             <li>Renews yearly; cancel any time and keep Pro until the paid year ends</li>
           </ul>
           <!-- TODO (Stage 5, C6/C7): link to the Razorpay Subscription Link for the yearly plan. -->
-          <p class="price-cta"><a class="btn" href="mailto:hello@somaari.in?subject=Somaari%20Vedike%20yearly%20plan">Get yearly</a></p>
+          <p class="price-cta"><a class="btn" href="mailto:hello@somaari.in?subject=Somaari%20Vedike%20yearly%20plan">Email for yearly plan</a></p>
         </div>
       </div>
-      <p class="detail-note">Prices include GST. Your licence key arrives by email: paste it under Admin &amp; Logs &rarr; Licence. The app checks the key on your machine, so Pro keeps working offline until the paid period ends, and your data stays editable if you go back to Free.</p>
+      <p class="detail-note">Prices include GST. Paid passes are currently arranged by email, and your licence key arrives by email: paste it under Admin &amp; Logs &rarr; Licence. The app checks the key on your machine, so Pro keeps working offline until the paid period ends, and your data stays editable if you go back to Free.</p>
       <!-- TODO (Stage 5, C8): Razorpay needs a refund policy page linked here before Live mode. Ashwin decides the policy. -->
     </section>
 

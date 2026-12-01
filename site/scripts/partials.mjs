@@ -38,7 +38,6 @@ export function header(network, current) {
         <nav class="site-nav" id="site-drawer" aria-label="Main">
           <ul role="list">
 ${items}
-            <li class="nav-search"><a href="/search/">Search</a></li>
           </ul>
         </nav>
         <a class="search-link" href="/search/" aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>

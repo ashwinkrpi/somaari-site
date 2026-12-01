@@ -234,7 +234,7 @@ h1, h2, h3, .sl-markdown-content :is(h1, h2, h3) {
 .card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
 .card-names { min-width: 0; }
 .card-title { margin: 0; font-size: 1.3rem; }
-.card-title a { color: var(--card-title, var(--fg)); text-decoration: none; }
+.card-title a { display: inline-flex; align-items: center; min-height: 44px; color: var(--card-title, var(--fg)); text-decoration: none; }
 .card-title a:hover { color: var(--card-title-hover, var(--accent)); text-decoration: underline; }
 .card-repo { margin: 0.1rem 0 0; font-size: 0.88rem; font-weight: 500; color: var(--subtle); }
 .card-desc { margin: 0; color: var(--muted); flex: 1; }
@@ -257,10 +257,21 @@ h1, h2, h3, .sl-markdown-content :is(h1, h2, h3) {
 .btn--secondary { background: transparent; color: var(--accent); }
 .btn--secondary:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .card-actions {
-	display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem;
+	display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem;
 	margin-top: 0.25rem; padding-top: 1rem; border-top: 1px solid var(--tag-border);
 }
+.card-actions .card-primary { width: 100%; }
+.card-secondary { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.btn--small { font-size: 0.875rem; font-weight: 500; padding: 0.35rem 0.9rem; }
 .card-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.35rem; font-weight: 600; color: var(--accent); }
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+	html[data-theme="liquid-glass"] .card {
+		background: rgb(255 255 255 / 7%);
+		-webkit-backdrop-filter: blur(28px) saturate(140%);
+		backdrop-filter: blur(28px) saturate(140%);
+	}
+}
 
 /* 404 page (src/content/docs/404.mdx): its section is `not-content`, so Starlight's link colour doesn't
    reach the "Back to the docs home · somaari.in" line; give it the accent like other text links. */

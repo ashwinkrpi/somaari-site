@@ -15,14 +15,14 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Somaari">
-  <meta property="og:title" content="Somaari – Useful tools, built with AI assistance">
+  <meta property="og:title" content="Somaari – Routine tasks, minimum effort.">
   <meta property="og:description" content="Somaari: a GPS route viewer, a disk usage analyzer and a task planner for the Raspberry Pi and Linux, by Ashwin Koppam Raghavendra in Bengaluru.">
   <meta property="og:url" content="https://somaari.in/">
   <meta property="og:locale" content="en_IN">
 
   <!-- Twitter card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Somaari – Useful tools, built with AI assistance">
+  <meta name="twitter:title" content="Somaari – Routine tasks, minimum effort.">
   <meta name="twitter:description" content="Somaari: a GPS route viewer, a disk usage analyzer and a task planner for the Raspberry Pi and Linux, by Ashwin Koppam Raghavendra in Bengaluru.">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -31,8 +31,8 @@
   <script src="/theme/theme.js"></script>
   <link rel="stylesheet" href="/theme/themes.css">
   <link rel="stylesheet" href="/shared.css?v=ef0ed6edbb">
-  <link rel="stylesheet" href="/style.css?v=9f885b5ed4">
-  <script src="/demo.js?v=99c4647228" defer></script>
+  <link rel="stylesheet" href="/style.css?v=fffef89609">
+  <script src="/demo.js?v=45606f2ddc" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -118,7 +118,7 @@
     </section>
 
     <section class="explore container" aria-labelledby="explore-heading">
-      <h2 id="explore-heading">Explore Somaari</h2>
+      <h2 id="explore-heading">Across Somaari</h2>
       <!-- One tile per Somaari site, built from network.json and each site's rss.xml / stats.json by
            scripts/explore.mjs (from scripts/build.mjs). An unreachable source shows the site's description. -->
       <ul class="explore-grid" role="list">
@@ -156,7 +156,11 @@
         </div>
         <video class="demo-video" id="demo-video" muted loop playsinline preload="none" disablepictureinpicture
                disableremoteplayback width="720" height="406"></video>
-        <p class="demo-dialog-controls"><button type="button" class="btn" id="demo-toggle">Play</button></p>
+        <div class="demo-dialog-controls">
+          <button type="button" class="btn" id="demo-toggle">Play</button>
+          <progress class="demo-progress" id="demo-progress" value="0" max="1" aria-label="Demo playback progress"></progress>
+          <span class="demo-time" id="demo-time"></span>
+        </div>
       </div>
     </dialog>
   </main>

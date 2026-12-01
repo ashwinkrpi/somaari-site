@@ -21,7 +21,7 @@ import apps from '../../generated/apps.json';
 			<li class="card">
 				<div class="card-head">
 					<div class="card-names">
-						<h3 class="card-title"><a href={`/${a.repo}/`}>{a.title}<span aria-hidden="true"> &rarr;</span></a></h3>
+						<h3 class="card-title"><a href={`/${a.repo}/`}>{a.title}</a></h3>
 						<p class="card-repo">{a.repo}</p>
 					</div>
 					{(a.status === 'live' || a.ai) && (
@@ -34,9 +34,11 @@ import apps from '../../generated/apps.json';
 				<p class="card-desc">{a.description}</p>
 				{a.tags.length > 0 && <p class="card-tags">{a.tags.join(' · ')}</p>}
 				<div class="card-actions">
-					<a class="btn" href={`/${a.repo}/`}>Read the guide<span class="visually-hidden">: {a.title}</span></a>
-					{a.detail_page && <a class="card-link" href={`https://somaari.in/apps/${a.repo}/`}>About<span class="visually-hidden"> {a.title} on somaari.in</span></a>}
-					<a class="card-link" href={`https://github.com/ashwinkrpi/${a.repo}`}>GitHub<span class="visually-hidden"> ({a.repo})</span></a>
+					<a class="btn card-primary" href={`/${a.repo}/`}>Read the guide<span class="visually-hidden">: {a.title}</span></a>
+					<div class="card-secondary">
+						{a.detail_page && <a class="btn btn--secondary btn--small" href={`https://somaari.in/apps/${a.repo}/`}>About<span class="visually-hidden"> {a.title} on somaari.in</span></a>}
+						<a class="btn btn--secondary btn--small" href={`https://github.com/ashwinkrpi/${a.repo}`}>GitHub<span class="visually-hidden"> ({a.repo})</span></a>
+					</div>
 				</div>
 			</li>
 		))}
