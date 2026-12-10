@@ -6,10 +6,11 @@
       "title": "GPS Route Viewer",
       "status": "live",
       "public": true,
-      "description": "See where you went each day on a map, from the Overland iOS app's GPS logs: trips, stops, distance and speed. It runs in Docker on your own Raspberry Pi 5 or x86_64 Linux server, so your location history stays there.",
+      "description": "See where you went each day on a map, from the Overland iOS app's GPS logs: trips, stops, distance and speed. It runs in Docker or natively with Node on your own Raspberry Pi 5 or x86_64 Linux server, so your location history stays there.",
       "tags": [
         "Overland (iOS)",
         "Docker",
+        "Node",
         "Maps"
       ],
       "ai": {
@@ -48,7 +49,7 @@
       "title": "Task Planner",
       "status": "live",
       "public": true,
-      "description": "A planner that runs on your own Raspberry Pi or other Linux machine. Turn Markdown plans, pasted notes or a quick line into dated tasks, with Today, calendar and board views. AI is optional: with it off, nothing leaves your Pi.",
+      "description": "A planner for your Raspberry Pi or Linux machine, as a standalone desktop window or a LAN web app. Turn Markdown plans, pasted notes or a quick line into dated tasks, with Today, calendar and board views. AI is optional: with it off, nothing leaves your Pi.",
       "tags": [
         "Planner",
         "Markdown",

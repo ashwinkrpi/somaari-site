@@ -18,16 +18,17 @@ From somaari-site `index.html` lines 153–289 and `docs.config.json`.
               <h3 class="card-title">GPS Route Viewer</h3>
               <p class="card-repo">somaari-trip</p>
             </div>
-            <!-- AI chip: somaari-trip README: "No accounts, no API keys, no third-party services." -->
+            <!-- AI chip: somaari-trip README: "No sign-ups, no API keys, no third-party services." -->
             <span class="badges">
               <span class="badge badge--live">Available</span>
               <span class="badge badge--ai">No AI</span>
             </span>
           </div>
-          <p class="card-desc">See where you went each day on a map, from the Overland iOS app's GPS logs: trips, stops, distance and speed. It runs in Docker on your own Raspberry Pi 5 or x86_64 Linux server, so your location history stays there.</p>
+          <p class="card-desc">See where you went each day on a map, from the Overland iOS app's GPS logs: trips, stops, distance and speed. It runs in Docker or natively with Node on your own Raspberry Pi 5 or x86_64 Linux server, so your location history stays there.</p>
           <ul class="tags" aria-label="Tags">
             <li>Overland (iOS)</li>
             <li>Docker</li>
+            <li>Node</li>
             <li>Maps</li>
           </ul>
           <div class="card-actions">
@@ -90,7 +91,7 @@ From somaari-site `index.html` lines 153–289 and `docs.config.json`.
               <span class="badge badge--ai">AI optional</span>
             </span>
           </div>
-          <p class="card-desc">A planner that runs on your own Raspberry Pi or other Linux machine. Turn Markdown plans, pasted notes or a quick line into dated tasks, with Today, calendar and board views. AI is optional: with it off, nothing leaves your Pi.</p>
+          <p class="card-desc">A planner for your Raspberry Pi or Linux machine, as a standalone desktop window or a LAN web app. Turn Markdown plans, pasted notes or a quick line into dated tasks, with Today, calendar and board views. AI is optional: with it off, nothing leaves your Pi.</p>
           <ul class="tags" aria-label="Tags">
             <li>Planner</li>
             <li>Markdown</li>

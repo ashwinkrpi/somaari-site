@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Task Planner (somaari-plan) · Somaari</title>
-  <meta name="description" content="Task Planner (somaari-plan): a planner that runs on your own Raspberry Pi or other Linux machine. Turn Markdown plans, pasted notes or a quick line into dated tasks.">
+  <meta name="description" content="Task Planner (somaari-plan): a desktop or LAN planner for your Raspberry Pi or Linux machine. Turn Markdown plans, pasted notes or a quick line into dated tasks.">
   <link rel="canonical" href="https://somaari.in/apps/somaari-plan/">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#FBC96B" media="(prefers-color-scheme: light)">
@@ -14,14 +14,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Somaari">
   <meta property="og:title" content="Task Planner (somaari-plan) · Somaari">
-  <meta property="og:description" content="Task Planner (somaari-plan): a planner that runs on your own Raspberry Pi or other Linux machine. Turn Markdown plans, pasted notes or a quick line into dated tasks.">
+  <meta property="og:description" content="Task Planner (somaari-plan): a desktop or LAN planner for your Raspberry Pi or Linux machine. Turn Markdown plans, pasted notes or a quick line into dated tasks.">
   <meta property="og:url" content="https://somaari.in/apps/somaari-plan/">
   <meta property="og:locale" content="en_IN">
 
   <!-- Twitter card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Task Planner (somaari-plan) · Somaari">
-  <meta name="twitter:description" content="Task Planner (somaari-plan): a planner that runs on your own Raspberry Pi or other Linux machine. Turn Markdown plans, pasted notes or a quick line into dated tasks.">
+  <meta name="twitter:description" content="Task Planner (somaari-plan): a desktop or LAN planner for your Raspberry Pi or Linux machine. Turn Markdown plans, pasted notes or a quick line into dated tasks.">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <!-- Picks the theme before first paint (blocking on purpose). theme.js and themes.css (fonts and
@@ -105,7 +105,7 @@
           <span class="badge badge--ai">AI optional</span>
         </span>
       </div>
-      <p class="detail-lead">A planner that runs on your own Raspberry Pi or other Linux machine. Turn Markdown plans, pasted notes or a quick line into dated tasks, with Today, calendar and board views.</p>
+      <p class="detail-lead">A planner that runs on your own Raspberry Pi or other Linux machine, as a standalone desktop window or a LAN web app. Turn Markdown plans, pasted notes or a quick line into dated tasks, with Today, calendar and board views.</p>
       <div class="detail-actions">
         <a class="btn" href="https://docs.somaari.in/somaari-plan/">Documentation<span class="visually-hidden"> (somaari-plan)</span></a>
         <a class="btn btn--secondary" href="https://github.com/ashwinkrpi/somaari-plan">View on GitHub<span class="visually-hidden"> (somaari-plan)</span></a>
@@ -162,13 +162,15 @@
         <h2 id="platforms-heading">Platforms</h2>
         <ul class="detail-list">
           <li>A Raspberry Pi 5, any Raspberry Pi with a 64-bit OS, or any Linux machine</li>
-          <li>Used from a web browser on your network, on a computer or a phone</li>
+          <li>Standalone desktop window (<code>pywebview</code>, exits when closed) or loopback browser tab with no background service</li>
+          <li>Or run as an HTTP server (or <code>systemd</code> user service) and use from a web browser on your network, on a computer or a phone</li>
         </ul>
       </section>
       <section class="detail-section" aria-labelledby="needs-heading">
         <h2 id="needs-heading">What you need</h2>
         <ul class="detail-list">
           <li>Python 3.11 or newer, git and uv</li>
+          <li>Optional: <code>--extra desktop</code> for the standalone <code>pywebview</code> window (with system GTK/WebKit2 packages on Raspberry Pi OS), and <code>--extra telegram</code> for daily Telegram digests (in service mode or one-shot via cron)</li>
           <li>Optional: a TypeSafe API key for the default AI mode. Or use an LLM instead: an OpenRouter, Gemini or OpenAI-compatible API key, or an OpenAI-compatible server on your network with no key. Or turn AI off</li>
         </ul>
       </section>
