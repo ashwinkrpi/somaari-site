@@ -49,7 +49,7 @@
       "title": "Task Planner",
       "status": "live",
       "public": true,
-      "description": "A planner for your Raspberry Pi or Linux machine, as a standalone desktop window or a LAN web app. Turn Markdown plans, pasted notes or a quick line into dated tasks, with Today, calendar and board views. AI is optional: with it off, nothing leaves your Pi.",
+      "description": "A planner for your Raspberry Pi or Linux machine. Run it as a standalone desktop window (listed once under Utility in the Linux app menu) or as a LAN web app. Turn Markdown plans, pasted notes or a quick line into dated tasks, with Today, calendar and board views. AI is optional: with it off, nothing leaves your Pi.",
       "tags": [
         "Planner",
         "Markdown",

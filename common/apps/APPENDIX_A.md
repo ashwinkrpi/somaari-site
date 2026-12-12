@@ -91,7 +91,7 @@ From somaari-site `index.html` lines 153–289 and `docs.config.json`.
               <span class="badge badge--ai">AI optional</span>
             </span>
           </div>
-          <p class="card-desc">A planner for your Raspberry Pi or Linux machine, as a standalone desktop window or a LAN web app. Turn Markdown plans, pasted notes or a quick line into dated tasks, with Today, calendar and board views. AI is optional: with it off, nothing leaves your Pi.</p>
+          <p class="card-desc">A planner for your Raspberry Pi or Linux machine. Run it as a standalone desktop window (listed once under Utility in the Linux app menu) or as a LAN web app. Turn Markdown plans, pasted notes or a quick line into dated tasks, with Today, calendar and board views. AI is optional: with it off, nothing leaves your Pi.</p>
           <ul class="tags" aria-label="Tags">
             <li>Planner</li>
             <li>Markdown</li>
@@ -161,4 +161,3 @@ From somaari-site `index.html` lines 153–289 and `docs.config.json`.
   ]
 }
 ```
-
