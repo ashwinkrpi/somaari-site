@@ -127,7 +127,7 @@ From somaari-site `index.html` lines 153–289 and `docs.config.json`.
             </div>
             <!-- AI chip: somaari-terminal README: "Every AI key is optional." Shown as one label: "AI-powered" and "AI optional" together read as a contradiction (UI review, 2026-11-23). -->
             <span class="badges">
-              <span class="badge badge--dev">In development</span>
+              <span class="badge badge--live">Available</span>
               <span class="badge badge--ai">AI optional</span>
             </span>
           </div>
@@ -136,10 +136,10 @@ From somaari-site `index.html` lines 153–289 and `docs.config.json`.
             <li>Raspberry Pi 5</li>
             <li>Terminal</li>
           </ul>
-          <!-- Repo not public yet: no GitHub link. When it is public, add a "View on GitHub" link here
-               (see README) and move this card up to the "Apps" section.
-               TODO: its detail page needs a "How AI is used" section like apps/somaari-plan/, from the
-               somaari-terminal README's Privacy section. -->
+          <div class="card-actions">
+            <a class="btn" href="/apps/somaari-terminal/">Details<span class="visually-hidden"> about AI-assisted Terminal</span></a>
+            <a class="btn btn--secondary" href="https://github.com/ashwinkrpi/somaari-terminal">View on GitHub<span class="visually-hidden"> (somaari-terminal)</span></a>
+          </div>
         </li>
         <!-- CARD END: somaari-terminal -->
 ```
@@ -157,7 +157,8 @@ From somaari-site `index.html` lines 153–289 and `docs.config.json`.
         "liquid-glass": "docs/screenshots/theme-liquid-glass.png"
       },
       "demo": { "ref": "site-demo" } },
-    { "repo": "somaari-trip", "ref": "main", "src": "docs/GUIDE.md" }
+    { "repo": "somaari-trip", "ref": "main", "src": "docs/GUIDE.md" },
+    { "repo": "somaari-terminal", "ref": "main", "src": "docs/GUIDE.md" }
   ]
 }
 ```

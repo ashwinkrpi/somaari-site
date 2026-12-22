@@ -5,7 +5,7 @@
       "id": "apps",
       "label": "Apps",
       "url": "https://somaari.in/#apps",
-      "description": "Useful tools for Raspberry Pi, Linux and Windows: a disk analyzer, task planner, GPS route viewer and an AI-assisted terminal in development.",
+      "description": "Useful tools for Raspberry Pi, Linux and Windows: a disk analyzer, task planner, GPS route viewer and an AI-assisted terminal.",
       "icon": "apps",
       "group": "main"
     },
@@ -47,11 +47,11 @@
     {
       "id": "somaari-terminal",
       "name": "AI-assisted Terminal",
-      "status": "dev",
+      "status": "live",
       "ai": "AI optional",
-      "details": null,
-      "guide": null,
-      "repo": null
+      "details": "https://somaari.in/apps/somaari-terminal/",
+      "guide": "https://docs.somaari.in/somaari-terminal/",
+      "repo": "https://github.com/ashwinkrpi/somaari-terminal"
     },
     {
       "id": "somaari-disk",

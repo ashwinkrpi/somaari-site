@@ -129,9 +129,6 @@ The header and footer sit between `<!-- SHARED HEADER -->` / `<!-- SHARED FOOTER
 must match `index.html` on every page. After changing them in `index.html`, paste the new blocks
 into each `apps/*/index.html`; `node scripts/check-shared.mjs` exits 1 if a copy differs.
 
-somaari-terminal's detail page, when it is written, needs a "How AI is used" section like
-`apps/somaari-plan/`'s, from the somaari-terminal README's Privacy section.
-
 ## App guides
 
 The app guides are on [docs.somaari.in](https://docs.somaari.in/), built by the

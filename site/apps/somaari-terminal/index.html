@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-assisted Terminal (somaari-terminal) · Somaari</title>
+  <meta name="description" content="AI-assisted Terminal (somaari-terminal): a smart terminal for Raspberry Pi 5 and Debian-based Linux. Type commands or plain English, with a local safety check on every command.">
+  <link rel="canonical" href="https://somaari.in/apps/somaari-terminal/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FBC96B" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#FBC96B" media="(prefers-color-scheme: dark)">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Somaari">
+  <meta property="og:title" content="AI-assisted Terminal (somaari-terminal) · Somaari">
+  <meta property="og:description" content="AI-assisted Terminal (somaari-terminal): a smart terminal for Raspberry Pi 5 and Debian-based Linux. Type commands or plain English, with a local safety check on every command.">
+  <meta property="og:url" content="https://somaari.in/apps/somaari-terminal/">
+  <meta property="og:locale" content="en_IN">
+
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AI-assisted Terminal (somaari-terminal) · Somaari">
+  <meta name="twitter:description" content="AI-assisted Terminal (somaari-terminal): a smart terminal for Raspberry Pi 5 and Debian-based Linux. Type commands or plain English, with a local safety check on every command.">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- Picks the theme before first paint (blocking on purpose). theme.js and themes.css (fonts and
+       shared tokens) come from somaari-common; the build copies them into /theme/. -->
+  <script src="/theme/theme.js"></script>
+  <link rel="stylesheet" href="/theme/themes.css">
+  <link rel="stylesheet" href="/shared.css?v=ef0ed6edbb">
+  <link rel="stylesheet" href="/style.css?v=fffef89609">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="glows" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- SHARED HEADER: identical on every page except 404.html; node scripts/check-shared.mjs -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <p class="wordmark">
+          <a href="/">
+            <span class="wordmark-mark" aria-hidden="true">S</span>
+            Somaari
+          </a>
+        </p>
+        <p class="tagline">Useful tools, built with AI assistance.</p>
+      </div>
+      <div class="header-end">
+        <nav class="site-nav" aria-label="Main">
+          <ul role="list">
+            <li><a href="/#apps">Apps</a></li>
+            <li><a href="https://docs.somaari.in/">Docs</a></li>
+            <li><a href="https://blog.somaari.in/">Blog</a></li>
+            <li><a href="/about/">About</a></li>
+          </ul>
+        </nav>
+        <!-- GitHub and YouTube as icons; hidden on phones, where the footer has them. -->
+        <ul class="header-social" role="list">
+          <li><a href="https://github.com/ashwinkrpi" aria-label="GitHub">
+            <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          </a></li>
+          <li><a href="https://www.youtube.com/playlist?list=PLN-jKLooxXWU" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>
+          </a></li>
+        </ul>
+        <!-- Appearance (theme) control: theme.js (somaari-common) adds the choices, shows it, opens the
+             popover and remembers the choice. Themes live in themes.css and style.css. -->
+        <div class="appearance" id="theme-picker" hidden>
+          <button type="button" class="appearance-toggle" id="appearance-toggle" aria-expanded="false" aria-controls="appearance-menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>
+            </svg>
+            <span class="visually-hidden">Appearance</span>
+          </button>
+          <div class="appearance-menu" id="appearance-menu" hidden>
+            <fieldset>
+              <legend>Theme</legend>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- /SHARED HEADER -->
+
+  <main id="main" class="detail container">
+    <p class="detail-back"><a href="/#apps">&larr; All apps</a></p>
+
+    <!-- App facts below come from the somaari-terminal README and docs/GUIDE.md. Check them there before editing. -->
+    <div class="detail-intro">
+      <div class="card-head">
+        <div class="card-names">
+          <h1 class="detail-title">AI-assisted Terminal</h1>
+          <p class="card-repo">somaari-terminal</p>
+        </div>
+        <!-- AI chip: somaari-terminal README: "Every AI key is optional." Shown as one label: "AI-powered" and "AI optional" together read as a contradiction (UI review, 2026-11-23). -->
+        <span class="badges">
+          <span class="badge badge--live">Available</span>
+          <span class="badge badge--ai">AI optional</span>
+        </span>
+      </div>
+      <p class="detail-lead">A smart terminal for the Raspberry Pi 5 and other Debian-based Linux with an X11 desktop: type commands or just say what you want in plain English. Local-first, and every AI-suggested command passes a safety check before it runs.</p>
+      <div class="detail-actions">
+        <a class="btn" href="https://docs.somaari.in/somaari-terminal/">Documentation<span class="visually-hidden"> (somaari-terminal)</span></a>
+        <a class="btn btn--secondary" href="https://github.com/ashwinkrpi/somaari-terminal">View on GitHub<span class="visually-hidden"> (somaari-terminal)</span></a>
+      </div>
+      <p class="detail-note">Install from source with <code>./install.sh</code> (safe to re-run, never uses sudo). Also runs in command-line mode over SSH without a display.</p>
+    </div>
+
+    <figure class="detail-shot">
+      <img src="/assets/apps/somaari-terminal/screenshot.png" width="1000" height="480" alt="Main window: command output, History side panel and status bar (sample data)">
+    </figure>
+
+    <section class="detail-section" aria-labelledby="capabilities-heading">
+      <h2 id="capabilities-heading">Key capabilities</h2>
+      <ul class="capabilities" role="list">
+          <li>
+            <h3>A real terminal, local first</h3>
+            <p>PTY-backed shell with colours, history, Tab completion, Ctrl+C and masked <code>sudo</code> prompts right in the window. Commands, paths, URLs, web searches and app names run locally with no network call.</p>
+          </li>
+          <li>
+            <h3>Plain English and SSH mode</h3>
+            <p>Ask for a command, open a recent file or stream an AI answer in plain English. Over SSH (or with <code>--cli</code>), the same routing, AI and safety checks run as a prompt in your own terminal without loading Qt.</p>
+          </li>
+          <li>
+            <h3>Safety policy on every command</h3>
+            <p>Every typed or AI-suggested command is parsed with <code>tree-sitter-bash</code> and gets allow, confirm or block. AI output can only make a verdict stricter, and secrets are redacted from logs and history.</p>
+          </li>
+      </ul>
+    </section>
+
+    <!-- From the somaari-terminal README ("Privacy", "Security model") and docs/GUIDE.md ("API keys"). -->
+    <section class="detail-section" aria-labelledby="ai-heading">
+      <h2 id="ai-heading">How AI is used</h2>
+      <ul class="detail-list">
+        <li>Deterministic input (shell commands, paths, URLs, <code>search …</code> and app names) is handled locally and never sent anywhere.</li>
+        <li>Only ambiguous input goes to TypeSafe (Jev) when <code>TYPESAFE_API_KEY</code> is set, with the OS/desktop name, current folder name (not full path), app aliases and, for <code>open …</code>, real file candidates under opaque ids. Jev only picks from options the app supplies; it never writes commands or paths.</li>
+        <li>Plain-English commands and questions go to OpenRouter free models (<code>openrouter/free</code>, which may log prompts) first, then Anthropic Claude if OpenRouter fails, or an optional local Ollama instance (off by default). Recent turn summaries and masked output tails are configurable with <code>privacy.output_chars</code>, <code>privacy.share_filenames</code> and <code>privacy.share_paths</code>.</li>
+        <li>Lines that look like secrets (API keys, tokens, passwords or webhook URLs) are never sent to AI. Environment variables and <code>.env</code> are never sent, and there is no analytics or telemetry.</li>
+        <li>Every AI key is optional. With <code>privacy.allow_cloud: false</code> (or no keys), nothing leaves your device. AI-suggested commands come with no warranty—review every command before running it. <a href="https://docs.somaari.in/somaari-terminal/#api-keys">API keys in the guide</a></li>
+      </ul>
+    </section>
+
+    <div class="detail-columns">
+      <section class="detail-section" aria-labelledby="platforms-heading">
+        <h2 id="platforms-heading">Platforms</h2>
+        <ul class="detail-list">
+          <li>Raspberry Pi 5 or any Debian-based Linux with an X11 desktop (built and tested on Raspberry Pi OS / Twister OS with XFCE)</li>
+          <li>Command-line mode (<code>--cli</code>, or automatic over SSH with no display) runs in your terminal without Qt</li>
+          <li>Light on the Pi: lazy imports, near-zero idle CPU, no Docker, Electron or database</li>
+        </ul>
+      </section>
+      <section class="detail-section" aria-labelledby="needs-heading">
+        <h2 id="needs-heading">What you need</h2>
+        <ul class="detail-list">
+          <li>Python 3.11 or newer with <code>venv</code>, and <code>xdg-open</code> (<code>xdg-utils</code>)</li>
+          <li>Optional: <code>xfce4-terminal</code> for full-screen programs (<code>top</code>, <code>vim</code>, <code>ssh</code>, …)</li>
+          <li>Optional: <code>TYPESAFE_API_KEY</code>, <code>OPENROUTER_API_KEY</code> or <code>ANTHROPIC_API_KEY</code> for cloud AI, or local Ollama. Without keys, it still works as a terminal with smart openers</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- SHARED FOOTER: identical on every page except 404.html; node scripts/check-shared.mjs -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Somaari</p>
+      <ul class="footer-links" role="list">
+        <li><a href="/about/">About</a></li>
+        <li><a href="https://docs.somaari.in/">Docs</a></li>
+        <li><a href="https://blog.somaari.in/">Blog</a></li>
+        <li><a href="https://github.com/ashwinkrpi">GitHub</a></li>
+        <li><a href="https://www.youtube.com/playlist?list=PLN-jKLooxXWU" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+  </footer>
+  <!-- /SHARED FOOTER -->
+</body>
+</html>
