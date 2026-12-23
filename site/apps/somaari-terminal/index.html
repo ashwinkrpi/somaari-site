@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="/theme/themes.css">
   <link rel="stylesheet" href="/shared.css?v=ef0ed6edbb">
   <link rel="stylesheet" href="/style.css?v=fffef89609">
+  <script src="/video.js?v=f365d91e30" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -113,6 +114,16 @@
     <figure class="detail-shot">
       <img src="/assets/apps/somaari-terminal/screenshot.png" width="1000" height="480" alt="Main window: command output, History side panel and status bar (sample data)">
     </figure>
+
+    <!-- Click-to-load player (video.js): no request to YouTube until Play. The ID comes from videos.json; npm run check compares them. -->
+    <section class="detail-section" id="video" aria-labelledby="video-heading">
+      <h2 id="video-heading">Video</h2>
+      <div class="video-player" data-video-id="kTfLS-qtWkc">
+        <img src="/assets/videos/kTfLS-qtWkc.jpg" width="1280" height="720" alt="" loading="lazy">
+        <button type="button" class="video-play" aria-label="Play video: AI-assisted Terminal" hidden><span class="video-play-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button>
+      </div>
+      <p class="video-link"><a href="https://www.youtube.com/watch?v=kTfLS-qtWkc&amp;list=PLN-jKLooxXWU" target="_blank" rel="noopener">Watch on YouTube</a></p>
+    </section>
 
     <section class="detail-section" aria-labelledby="capabilities-heading">
       <h2 id="capabilities-heading">Key capabilities</h2>
