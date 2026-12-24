@@ -31,8 +31,18 @@ log "deploy"
 npx --yes wrangler@4 deploy 2>&1 | tail -15
 
 log "smoke test the live site: $LIVE"
-if ! npm run smoke -- "$LIVE"; then
-	log "live smoke test failed: rolling back"
+ok=0
+for attempt in 1 2 3 4 5; do
+	# Wait for Cloudflare edge HTML and asset hashes to converge after deploy
+	sleep 10
+	if npm run smoke -- "$LIVE"; then
+		ok=1
+		break
+	fi
+	log "live smoke attempt $attempt/5 failed (edge may still be propagating)"
+done
+if [[ "$ok" -ne 1 ]]; then
+	log "live smoke test failed after 5 attempts: rolling back"
 	npx --yes wrangler@4 rollback --message "deploy.sh: live smoke test failed" 2>&1 | tail -15
 	exit 1
 fi
